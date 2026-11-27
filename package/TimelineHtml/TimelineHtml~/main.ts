@@ -1,6 +1,6 @@
 import { PlayableDirector } from "@needle-tools/engine";
 import { ClipModel, TrackModel } from "@needle-tools/engine";
-import { TrackHandler } from "@needle-tools/engine";
+import { TimelineTrackHandler as TrackHandler } from "@needle-tools/engine";
 import { getParam } from "@needle-tools/engine";
 
 const debug = getParam("debugcsstrack")
@@ -75,12 +75,12 @@ class CssTrack extends TrackHandler {
     }
 
     onEnable() {
-        if (this._modelViews.length != this.track.clips.length) {
+        if (this._modelViews.length != (this.track.clips?.length ?? 0)) {
             this._modelViews.length = 0;
             this._viewsMaps.clear();
         }
         let index = 0;
-        for (const clip of this.track.clips) {
+        for (const clip of this.track.clips ?? []) {
             if(!clip.asset.id){
                 clip.asset.id = "clip-" + index++;
             }

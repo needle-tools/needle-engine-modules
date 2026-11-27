@@ -10,7 +10,7 @@
     "WebGL"
   ],
   "dependencies": {
-    "com.needle.engine-exporter" : "4.16.2"
+    "com.needle.engine-exporter": "6.0.0-alpha.8"
   },
   "author": {
     "name": "Needle",

@@ -4,11 +4,15 @@
   "main": "VideoPlayerTrack.ts",
   "dependencies": {},
   "peerDependencies": {
-    "@needle-tools/engine": ">= 1.0.0-pre",
-    "three": "^0.130"
+    "@needle-tools/engine": "6.0.0-alpha.8",
+    "three": "npm:@needle-tools/three@0.186.2-alpha.2"
   },
   "devDependencies": {
-	  "@needle-tools/engine": "^3.2.0-alpha",
-	  "three": "npm:@needle-tools/three@0.146.7"
-	}
+    "@needle-tools/engine": "6.0.0-alpha.8",
+    "three": "npm:@needle-tools/three@0.186.2-alpha.2",
+    "@types/three": "0.186.0"
+  },
+  "overrides": {
+    "three": "$three"
+  }
 }

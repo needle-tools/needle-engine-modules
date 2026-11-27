@@ -4,11 +4,15 @@
   "dependencies": {},
   "main": "main.ts",
   "peerDependencies": {
-    "@needle-tools/engine": ">= 1.0.0-pre",
-    "three": "^0.130"
+    "@needle-tools/engine": "6.0.0-alpha.8",
+    "three": "npm:@needle-tools/three@0.186.2-alpha.2"
   },
   "devDependencies": {
-    "@needle-tools/engine": "../../../../../../needle-tiny-playground/modules/needle-tiny/js/package~",
-    "three": "../../../../../../needle-tiny-playground/modules/needle-tiny/modules/three"
+    "@needle-tools/engine": "6.0.0-alpha.8",
+    "three": "npm:@needle-tools/three@0.186.2-alpha.2",
+    "@types/three": "0.186.0"
+  },
+  "overrides": {
+    "three": "$three"
   }
 }

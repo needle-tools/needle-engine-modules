@@ -1,6 +1,6 @@
 import { PlayableDirector, VideoPlayer, serializable } from "@needle-tools/engine";
 import { TrackModel } from "@needle-tools/engine";
-import { TrackHandler } from "@needle-tools/engine";
+import { TimelineTrackHandler as TrackHandler } from "@needle-tools/engine";
 import { getParam, resolveUrl } from "@needle-tools/engine";
 
 const debug = getParam("debugvideotrack");
@@ -25,7 +25,7 @@ class VideoTrack extends TrackHandler {
     onEnable() {
         if (!this._resolvedClipUrls) {
             this._resolvedClipUrls = true;
-            for (const clip of this.track.clips) {
+            for (const clip of this.track.clips ?? []) {
                 const model = clip.asset as VideoClipModel;
                 if (model.clip) {
                     model.clip = resolveUrl(this.director.sourceId, model.clip);
@@ -45,7 +45,7 @@ class VideoTrack extends TrackHandler {
             this.output.pause();
         }
 
-        for (const clip of this.track.clips) {
+        for (const clip of this.track.clips ?? []) {
             if (clip.start <= time && clip.end > time) {
                 if (isPlaying)
                     this.output.playbackSpeed = clip.timeScale;
