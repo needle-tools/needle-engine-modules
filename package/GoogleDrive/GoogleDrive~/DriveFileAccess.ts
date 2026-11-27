@@ -4,7 +4,7 @@ import { getParam } from "@needle-tools/engine";
 
 import { BaseApiProvider } from "./BaseApiProvider";
 import { DriveClient } from "./DriveClient";
-import { GLTF } from "three/examples/jsm/loaders/GLTFLoader";
+import type { Model } from "@needle-tools/engine";
 import { FileCancellation } from "./FileCancellation";
 
 const debug = getParam("debugdrive");
@@ -12,10 +12,10 @@ const debug = getParam("debugdrive");
 export class LoadedGLTF {
     id: string;
     name: string;
-    root: GLTF;
+    root: Model;
     idProvider: InstantiateIdProvider;
 
-    constructor(id: string, name: string, root: GLTF, seed: InstantiateIdProvider) {
+    constructor(id: string, name: string, root: Model, seed: InstantiateIdProvider) {
         this.id = id;
         this.name = name;
         this.root = root;

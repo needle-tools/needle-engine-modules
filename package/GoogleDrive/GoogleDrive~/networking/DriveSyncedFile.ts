@@ -1,3 +1,4 @@
+import type { Object3D } from "three";
 import { GameObject } from "@needle-tools/engine";
 import { IModel, RoomEvents, UserJoinedOrLeftRoomModel } from "@needle-tools/engine";
 import { InstantiateIdProvider } from "@needle-tools/engine";
@@ -83,7 +84,7 @@ export class DriveSyncedFile extends DriveNetworkingBase {
     }
 
 
-    async onSendOpenedFile(fileId: string, fileName: string, parent: THREE.Object3D) {
+    async onSendOpenedFile(fileId: string, fileName: string, parent: Object3D) {
         if (fileId) {
             if (this.context.connection.connectionId) {
 
@@ -94,7 +95,7 @@ export class DriveSyncedFile extends DriveNetworkingBase {
                 }
                 this._cachedFileEvents.length = 0;
 
-                const parentGuid = !parent ? null : parent["guid"];
+                const parentGuid = parent["guid"] ?? "";
                 // const info = await this.client.api?.getUserInfo();
                 const model = new UserOpenedFileModel(this.context.connection.connectionId, fileId, fileName, parentGuid);
                 this.context.connection.send(DriveSyncedFileEvents.OpenedFile, model);

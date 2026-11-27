@@ -1,5 +1,4 @@
 import { GameObject, SyncedTransform } from "@needle-tools/engine";
-// import { onDynamicObjectAdded } from "@needle-tools/engine";
 import { tryFindObject } from "@needle-tools/engine";
 import { Context } from "@needle-tools/engine";
 
@@ -60,10 +59,7 @@ export class DriveModelFileManager {
         this._filePreview?.hide();
     }
 
-    private postProcessFile(root: Object3D, file: LoadedGLTF) {
-        if (file.idProvider) {
-            // onDynamicObjectAdded(root, file.idProvider);
-        }
+    private postProcessFile(root: Object3D, _file: LoadedGLTF) {
 
         const st = GameObject.getComponentsInChildren(root, SyncedTransform);
         for(const s of st) s.syncDestroy = false;
@@ -82,7 +78,7 @@ export class DriveModelFileManager {
         root.scale.multiplyScalar(scale);
         
         const parent = new Object3D();
-        root.parent.add(parent);
+        root.parent?.add(parent);
         parent.add(root);
     }
 
@@ -99,12 +95,12 @@ class FilePreviewRenderer {
 
     private context: Context;
 
-    private root: Object3D | null = null;
-    private bounds: Object3D;
-    private progressObject: Object3D;
+    private readonly root: Object3D;
+    private readonly bounds: BoxHelper;
+    private readonly progressObject: Mesh<BoxGeometry, MeshNormalMaterial>;
 
-    private normalColor: any = 0x333333;
-    private awaitAccessColor: any = 0xc1b044;
+    private readonly normalColor = 0x333333;
+    private readonly awaitAccessColor = 0xc1b044;
 
     constructor(context: Context) {
         this.context = context;
@@ -116,7 +112,7 @@ class FilePreviewRenderer {
         this.root.add(this.bounds);
         this.root.position.y = this.root.scale.y * .5;
 
-        const progressMat = new MeshNormalMaterial({ color: col });
+        const progressMat = new MeshNormalMaterial();
         progressMat.opacity = .2;
         progressMat.transparent = true;
         this.progressObject = new Mesh(geo, progressMat);
@@ -124,7 +120,7 @@ class FilePreviewRenderer {
         this.bounds.add(this.progressObject);
     }
 
-    show(name: string, position?: Vector3, scale?: Vector3) {
+    show(_name: string, _position?: Vector3, _scale?: Vector3) {
         this.bounds.material.color.set(this.awaitAccessColor);
         this.context.scene.add(this.root);
         this.updateProgress(0);

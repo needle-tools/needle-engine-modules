@@ -1,3 +1,5 @@
+import type { NetworkConnection } from "@needle-tools/engine";
+
 import { BaseApiProvider } from "../BaseApiProvider";
 import { DriveClient } from "../DriveClient";
 
@@ -16,9 +18,9 @@ export abstract class DriveNetworkingBase extends BaseApiProvider {
 
     onDisconnect() { }
 
-    subs: { key: string, cb: Function }[] = [];
+    subs: { key: string, cb: Parameters<NetworkConnection["beginListen"]>[1] }[] = [];
 
-    beginListen(evt: string, cb: Function) {
+    beginListen(evt: string, cb: Parameters<NetworkConnection["beginListen"]>[1]) {
         const r = this.context.connection.beginListen(evt, cb);
         this.subs.push({ key: evt, cb: r });
     }
